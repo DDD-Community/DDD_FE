@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
   `/recruit/apply` 는 의도적으로 뺐다. 지원서 작성 폼이라 검색 유입 지점이 아니고,
   모집 기간 밖에는 열리지도 않아 색인해둬야 득이 없다.
 */
-const STATIC_PATHS = ["", "/recruit", "/project", "/blog"] as const;
+const STATIC_PATHS = ["", "/recruit", "/project", "/blog", "/conference"] as const;
 
 /** sitemap 하나 만들자고 매 요청마다 프로젝트 전체를 훑을 이유는 없다. */
 export const revalidate = 3600;
