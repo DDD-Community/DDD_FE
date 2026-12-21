@@ -21,6 +21,14 @@ const nextConfig: NextConfig = {
     // 같이 바뀌므로 캐시가 길어도 낡은 이미지가 남지 않는다.
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  /*
+    컨퍼런스 소개는 운영진이 완성된 HTML 로 전달한 독립 페이지다. 자체 헤더와 스타일을
+    갖고 있어 루트 레이아웃에 넣지 않고 `public/conference` 의 파일을 그대로 내보낸다.
+    public 은 폴더 주소에 index.html 을 찾아주지 않으므로 여기서 이어준다.
+  */
+  async rewrites() {
+    return [{ source: "/conference", destination: "/conference/index.html" }];
+  },
 };
 
 export default nextConfig;

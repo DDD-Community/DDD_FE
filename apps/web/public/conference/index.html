@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0e17">
+<title>D.ference | DDD AI Conference</title>
+<meta name="description" content="2027년 1월 16일 14:00, 한성대학교 상상관에서 열리는 DDD AI Conference. 연사 6인과 얼리버드 일정을 만나보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DDD">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://dddstudy.kr/conference">
+<meta property="og:title" content="D.ference | DDD AI Conference">
+<meta property="og:description" content="2027년 1월 16일 14:00, 한성대학교 상상관에서 열리는 DDD AI Conference. 연사 6인과 얼리버드 일정을 만나보세요.">
+<meta property="og:image" content="https://dddstudy.kr/conference/speakers.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:image:alt" content="연사 6인의 사진과 소속이 담긴 D.ference 연사 소개 이미지">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    color-scheme: dark;
+    --base: #06090e;
+    --surface: #0b1420;
+    --ink: #f3f7fc;
+    --muted: #b7c5d4;
+    --accent: #a7d5ff;
+    --line: #304355;
+    --gutter: clamp(1.25rem, 5.7vw, 6rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--base);
+    color: var(--ink);
+    font: 1rem/1.65 "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+    word-break: keep-all;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  h1, h2, h3, p, dl, dd { margin: 0; }
+  .wrap { width: min(100%, 82rem); margin-inline: auto; padding-inline: var(--gutter); }
+  .top { border-bottom: 1px solid var(--line); }
+  .nav { min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+  .brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -.1em; padding-right: .1em; }
+  .nav ul { display: flex; gap: clamp(.85rem, 3vw, 2.7rem); margin: 0; padding: 0; list-style: none; }
+  .nav li { font-size: .9rem; font-weight: 700; }
+  .nav li a { color: var(--muted); }
+  .nav li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .36em; }
+  .hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .hero::before {
+    background: linear-gradient(0deg, var(--base), transparent 90%),
+      url("/conference/hero-bg.jpg") center top / max(100%, 72rem) auto;
+    bottom: auto;
+    height: min(100%, 18rem);
+  }
+  .hero::after {
+    background: radial-gradient(circle at center, #b7e0ff 11%, transparent 17%) 0 0 / 22px 22px;
+    opacity: .42;
+    mask-image: radial-gradient(ellipse at 80% 42%, #000, transparent 53%);
+  }
+  .hero-inner {
+    min-height: clamp(30rem, 72svh, 49rem);
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+    padding-block: clamp(4.75rem, 10vw, 8rem);
+  }
+  .hero h1 { width: min(100%, 38.0625rem); }
+  .hero img { display: block; width: 100%; height: auto; }
+  .lead { margin-top: clamp(1.7rem, 4vw, 2.9rem); font-size: clamp(1.25rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.35; letter-spacing: -.045em; }
+  .event-date { margin-top: 1.3rem; color: var(--accent); font-weight: 700; }
+  .hero-venue { color: var(--muted); }
+  .jump { margin-top: 1.9rem; }
+  .section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+  .section + .section { border-top: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: minmax(11rem, .75fr) minmax(0, 1.25fr); gap: clamp(1.7rem, 5vw, 5rem); }
+  h2 { font-size: clamp(2.1rem, 4.15vw, 3.8rem); font-weight: 800; line-height: 1.08; letter-spacing: -.06em; }
+  .copy { max-width: 34em; color: var(--muted); font-size: clamp(1.05rem, 1.65vw, 1.3rem); }
+  .speakers { background: linear-gradient(155deg, #102339, var(--base) 70%); }
+  .roster {
+    --portraits: url("/conference/speakers.jpg");
+    list-style: none; margin: 2.3rem 0 0; padding: 0;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem;
+  }
+  .roster li { padding: clamp(1rem, 3vw, 1.9rem); border-top: 1px solid var(--line); background: #0b1420b3; }
+  .portrait {
+    display: block; width: min(100%, clamp(5rem, 15vw, 10rem)); aspect-ratio: 1; border-radius: 50%;
+    background-image: var(--portraits); background-size: 514.286% 642.857%;
+    background-position: var(--x) var(--y);
+    box-shadow: 0 0 0 1px #8dc7fa, 0 0 1.4rem #397fc853;
+  }
+  .speaker-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin-top: 1rem; }
+  .role { color: var(--accent); font-size: .875rem; font-weight: 800; }
+  .name { font-size: clamp(1.15rem, 2.25vw, 1.6rem); line-height: 1.2; }
+  .affiliation { margin-top: .5rem; color: var(--muted); font-size: .95rem; overflow-wrap: anywhere; }
+  .speaker-original { margin-top: 1.5rem; }
+  .speaker-original summary { width: fit-content; color: var(--accent); cursor: pointer; }
+  .speaker-original summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+  .speaker-original img { display: block; width: min(100%, 46rem); height: auto; margin: 1.2rem auto 0; }
+  .tickets {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      linear-gradient(0deg, var(--base), transparent 41%),
+      radial-gradient(ellipse at 100% -15%, #528bc1 0, #1b5185 22%, transparent 63%),
+      radial-gradient(ellipse at -10% 53%, #163a61, transparent 52%),
+      linear-gradient(160deg, #0d1d2d, #081522 46%, var(--base) 84%);
+  }
+  .tickets::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(circle, #a7d5ff 10%, transparent 15%) 0 0 / 21px 21px;
+    opacity: .34;
+    mask-image:
+      radial-gradient(ellipse at 95% 30%, #000, transparent 36%),
+      radial-gradient(ellipse at 4% 76%, #0009, transparent 25%);
+  }
+  .tickets.section { padding-block: clamp(3.5rem, 9vw, 8rem); }
+  .ticket {
+    width: min(100%, 37rem);
+    margin-inline: auto;
+    text-align: center;
+  }
+  .ticket h2 {
+    font-size: clamp(1.65rem, 5vw, 3.2rem);
+    font-weight: 600;
+    letter-spacing: .075em;
+  }
+  .discount {
+    display: inline-block;
+    margin-top: clamp(1.7rem, 4.5vw, 3rem);
+    padding: .18rem .85rem;
+    background: var(--accent);
+    color: #07131d;
+    font-size: clamp(.95rem, 2vw, 1.3rem);
+    font-weight: 800;
+    letter-spacing: .04em;
+  }
+  .list-price { margin-top: 1.2rem; color: var(--muted); font-size: clamp(1rem, 2.8vw, 1.4rem); }
+  .list-price s { text-decoration-thickness: .11em; }
+  .early-price {
+    margin: .25rem 0 1.4rem;
+    color: var(--ink);
+    font-size: clamp(2.8rem, 11vw, 6.3rem);
+    font-weight: 800;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
+    letter-spacing: -.075em;
+  }
+  .early-price span { font-size: .55em; letter-spacing: -.04em; }
+  @supports (background-clip: text) {
+    .early-price {
+      background: linear-gradient(#fff 25%, #a7b4c1);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  .apply {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 17rem);
+    min-height: 3.75rem;
+    padding: .9rem 1.5rem;
+    border: 1px solid #e0f2ff;
+    border-radius: 1.25rem;
+    background: linear-gradient(105deg, #f5fbff, #9ad2ff);
+    box-shadow: 0 .4rem 1.4rem #59aaff45;
+    color: #0a233c;
+    font-size: clamp(1.125rem, 2vw, 1.25rem);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .apply:hover { background: #f0f9ff; box-shadow: 0 .4rem 1.65rem #59aaff66; }
+  .ticket-dates { margin-top: 1.25rem; color: var(--muted); font-weight: 700; }
+  .venue-name { font-size: clamp(1.25rem, 2.5vw, 1.9rem); font-weight: 700; line-height: 1.2; }
+  address { margin-top: .65rem; color: var(--muted); font-style: normal; }
+  @media (max-width: 42rem) {
+    .split { grid-template-columns: 1fr; }
+    .hero::after { opacity: .29; }
+    .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 32rem) {
+    .nav ul { gap: .75rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body id="top">
+<header class="top">
+  <nav class="wrap nav" aria-label="주 메뉴">
+    <a class="brand" href="#top" aria-label="DDD, 맨 위로">DDD</a>
+    <ul>
+      <li><a href="#about">행사 소개</a></li>
+      <li><a href="#speakers">연사</a></li>
+      <li><a href="#tickets">티켓</a></li>
+      <li><a href="#venue">장소</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="event-title">
+    <div class="wrap hero-inner">
+      <h1 id="event-title"><img src="/conference/title.png" alt="D.ference · DDD AI Conference" width="609" height="148"></h1>
+      <p class="lead">다이나믹한 현직자들의<br>디퍼런트한 AI 활용법.</p>
+      <p class="event-date"><time datetime="2027-01-16T14:00:00+09:00">2027.01.16 (토) 14:00</time>–<time datetime="2027-01-16T18:40:00+09:00">18:40</time></p>
+      <p class="hero-venue">한성대학교 상상관 계단형 강의실 A</p>
+      <a class="apply jump" href="https://docs.google.com/forms/d/e/1FAIpQLScd7LJoDuRpZRYSlhzWBotA7f-3Ca6dzJfhWmyXtetmlEIubQ/viewform" target="_blank" rel="noopener noreferrer">참가 신청</a>
+    </div>
+  </section>
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap split">
+      <h2 id="about-title">행사 소개</h2>
+      <p class="copy">PM·디자인·개발 현직자 6인이 모여 각자의 일에서 AI를 어떻게 쓰는지 공유합니다. 서로 다른 직무에서 AI를 활용하는 방식과 그 과정에서 얻은 인사이트를 만나보세요.</p>
+    </div>
+  </section>
+  <section class="section speakers" id="speakers" aria-labelledby="speakers-title">
+    <div class="wrap">
+      <h2 id="speakers-title">연사</h2>
+      <ul class="roster">
+        <li>
+          <span class="portrait" style="--x:13.22%;--y:32.9%" aria-hidden="true"></span>
+          <div class="speaker-head"><h3 class="name">이경서</h3><span class="role">PM</span></div>
+          <p class="affiliation">에너지기업 SAMYOUNG AX팀 리드</p>
+        </li>
+        <li>
+          <span class="portrait" style="--x:50%;--y:32.9%" aria-hidden="true"></span>
+          <div class="speaker-head"><h3 class="name">김은별</h3><span class="role">PD</span></div>
+          <p class="affiliation">(전) KISS GROUP 디자이너</p>
+        </li>
+        <li>
+          <span class="portrait" style="--x:86.78%;--y:32.9%" aria-hidden="true"></span>
+          <div class="speaker-head"><h3 class="name">신재형</h3><span class="role">AX</span></div>
+          <p class="affiliation">개발 에이전시 DOITNOW 대표</p>
+        </li>
+        <li>
+          <span class="portrait" style="--x:13.22%;--y:67.1%" aria-hidden="true"></span>
+          <div class="speaker-head"><h3 class="name">이준원</h3><span class="role">AND</span></div>
+          <p class="affiliation">Toss 앱 개발</p>
+        </li>
+        <li>
+          <span class="portrait" style="--x:50%;--y:67.1%" aria-hidden="true"></span>
+          <div class="speaker-head"><h3 class="name">김지원</h3><span class="role">FE</span></div>
+          <p class="affiliation">Toss Bank 개발</p>
+        </li>
+        <li>
+          <span class="portrait" style="--x:86.78%;--y:67.1%" aria-hidden="true"></span>
+          <div class="speaker-head"><h3 class="name">사광진</h3><span class="role">BE</span></div>
+          <p class="affiliation">MEGAZONE CLOUD IR Ops Unit</p>
+        </li>
+      </ul>
+      <details class="speaker-original">
+        <summary>연사 소개 원본 이미지 보기</summary>
+        <img src="/conference/speakers.jpg" alt="연사 6인의 사진과 소속이 담긴 D.ference 연사 소개 이미지" width="1080" height="1350" loading="lazy">
+      </details>
+    </div>
+  </section>
+  <section class="section tickets" id="tickets" aria-labelledby="tickets-title">
+    <div class="wrap">
+      <div class="ticket">
+        <h2 id="tickets-title">EARLY BIRD</h2>
+        <p class="discount">20% OFF</p>
+        <p class="list-price">정가 <s>25,000원</s></p>
+        <p class="early-price">19,900<span>원</span></p>
+        <a class="apply" href="https://docs.google.com/forms/d/e/1FAIpQLScd7LJoDuRpZRYSlhzWBotA7f-3Ca6dzJfhWmyXtetmlEIubQ/viewform" target="_blank" rel="noopener noreferrer">참가 신청</a>
+        <p class="ticket-dates"><time datetime="2026-12-22">12월 22일(화)</time> ~ <time datetime="2026-12-27">12월 27일(일)</time></p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="venue" aria-labelledby="venue-title">
+    <div class="wrap split">
+      <h2 id="venue-title">행사 장소</h2>
+      <div>
+        <p class="venue-name">한성대학교 상상관</p>
+        <p>계단형 강의실 A</p>
+        <address>서울특별시 성북구 삼선교로16길 116</address>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

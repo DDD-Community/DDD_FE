@@ -7,16 +7,32 @@ import type { CSSObject } from "@emotion/react";
 import styled from "@emotion/styled";
 import { assets } from "@/constants/assets";
 import { useRecruitCtaClick, useRecruitStatus } from "@/components/providers/RecruitStatusProvider";
+import { VisuallyHidden } from "@/components/ui/Skeleton";
 import { colors, fontSizes, fontWeights, lineHeights } from "@/constants/tokens";
 
-const NAV_LINKS = [
+interface NavLink {
+  label: string;
+  href: string;
+  /** 이 헤더가 없는 독립 페이지라, 보던 화면을 남겨두고 새 탭으로 연다 */
+  opensInNewTab?: boolean;
+}
+
+const NAV_LINKS: readonly NavLink[] = [
   { label: "모집 안내", href: "/recruit" },
   { label: "프로젝트", href: "/project" },
   { label: "블로그", href: "/blog" },
-] as const;
+  { label: "컨퍼런스", href: "/conference", opensInNewTab: true },
+];
 
 /** 드로어가 화면을 덮는 모바일에서는 로고 대신 '홈' 항목으로 홈 진입 경로를 노출한다 */
-const MOBILE_NAV_LINKS = [{ label: "홈", href: "/" }, ...NAV_LINKS] as const;
+const MOBILE_NAV_LINKS: readonly NavLink[] = [{ label: "홈", href: "/" }, ...NAV_LINKS];
+
+/** 새 탭 대상은 앱 라우트가 아니라 정적 HTML 이라 prefetch 해도 쓸 데가 없다 */
+const NEW_TAB_LINK_PROPS = {
+  target: "_blank",
+  rel: "noopener noreferrer",
+  prefetch: false,
+} as const;
 
 /**
  * 네비 메뉴로 표현되지 않는 경로.
@@ -230,6 +246,8 @@ const NavItem = styled(Link)({
   transition:
     "background 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)",
   "@media (max-width: 1024px)": {
+    // 데스크톱 헤더의 최소 폭(769px)에서 가장 긴 CTA('사전 알림 신청')까지 한 줄에 들어가야 한다
+    padding: "12px 20px",
     fontSize: "14px",
     lineHeight: "18px",
   },
@@ -438,13 +456,15 @@ export const Navigation = () => {
             <LogoMark />
           </LogoLink>
           <NavPill>
-            {NAV_LINKS.map(({ label, href }) => (
+            {NAV_LINKS.map(({ label, href, opensInNewTab }) => (
               <NavItem
                 key={href}
                 href={href}
                 aria-current={isActiveHref(pathname, href) ? "page" : undefined}
+                {...(opensInNewTab && NEW_TAB_LINK_PROPS)}
               >
                 {label}
+                {opensInNewTab && <VisuallyHidden>(새 탭에서 열림)</VisuallyHidden>}
               </NavItem>
             ))}
           </NavPill>
@@ -479,14 +499,16 @@ export const Navigation = () => {
           {recruitButtonLabels.navigation}
         </CtaButton>
         <MobileDrawer id="mobile-nav-drawer" open={open}>
-          {MOBILE_NAV_LINKS.map(({ label, href }) => (
+          {MOBILE_NAV_LINKS.map(({ label, href, opensInNewTab }) => (
             <MobileItem
               key={href}
               href={href}
               aria-current={isActiveHref(pathname, href) ? "page" : undefined}
               onClick={() => setOpen(false)}
+              {...(opensInNewTab && NEW_TAB_LINK_PROPS)}
             >
               {label}
+              {opensInNewTab && <VisuallyHidden>(새 탭에서 열림)</VisuallyHidden>}
             </MobileItem>
           ))}
           <MobileCta
