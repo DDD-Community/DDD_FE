@@ -7,32 +7,28 @@ import type { CSSObject } from "@emotion/react";
 import styled from "@emotion/styled";
 import { assets } from "@/constants/assets";
 import { useRecruitCtaClick, useRecruitStatus } from "@/components/providers/RecruitStatusProvider";
-import { VisuallyHidden } from "@/components/ui/Skeleton";
 import { colors, fontSizes, fontWeights, lineHeights } from "@/constants/tokens";
 
 interface NavLink {
   label: string;
   href: string;
-  /** 이 헤더가 없는 독립 페이지라, 보던 화면을 남겨두고 새 탭으로 연다 */
-  opensInNewTab?: boolean;
+  /**
+   * Next 라우트가 아니라 public 의 정적 HTML 로 내보내는 페이지.
+   * next/link 로 걸면 클릭 때 RSC 응답을 기대하고 한 번 요청한 뒤에야 일반 이동으로
+   * 넘어가므로, 처음부터 일반 <a> 로 건다.
+   */
+  isStaticPage?: boolean;
 }
 
 const NAV_LINKS: readonly NavLink[] = [
   { label: "모집 안내", href: "/recruit" },
   { label: "프로젝트", href: "/project" },
   { label: "블로그", href: "/blog" },
-  { label: "컨퍼런스", href: "/conference", opensInNewTab: true },
+  { label: "컨퍼런스", href: "/conference", isStaticPage: true },
 ];
 
 /** 드로어가 화면을 덮는 모바일에서는 로고 대신 '홈' 항목으로 홈 진입 경로를 노출한다 */
 const MOBILE_NAV_LINKS: readonly NavLink[] = [{ label: "홈", href: "/" }, ...NAV_LINKS];
-
-/** 새 탭 대상은 앱 라우트가 아니라 정적 HTML 이라 prefetch 해도 쓸 데가 없다 */
-const NEW_TAB_LINK_PROPS = {
-  target: "_blank",
-  rel: "noopener noreferrer",
-  prefetch: false,
-} as const;
 
 /**
  * 네비 메뉴로 표현되지 않는 경로.
@@ -280,6 +276,9 @@ const NavItem = styled(Link)({
   },
 });
 
+/** 정적 HTML 페이지용 — 모양은 같고 일반 링크로 이동한다 */
+const NavAnchor = NavItem.withComponent("a");
+
 /** 히어로 CTA 와 동일한 솔리드 스타일 — 유리 재질 미적용 */
 const CtaButton = styled(Link)({
   display: "flex",
@@ -415,6 +414,9 @@ const MobileItem = styled(Link)({
   '&[aria-current="page"]': activeItemSurface,
 });
 
+/** 정적 HTML 페이지용 — 모양은 같고 일반 링크로 이동한다 */
+const MobileAnchor = MobileItem.withComponent("a");
+
 /** 데스크톱 CTA 와 동일한 솔리드 스타일 — 유리 재질 미적용 */
 const MobileCta = styled(Link)({
   ...glassContent,
@@ -456,17 +458,18 @@ export const Navigation = () => {
             <LogoMark />
           </LogoLink>
           <NavPill>
-            {NAV_LINKS.map(({ label, href, opensInNewTab }) => (
-              <NavItem
-                key={href}
-                href={href}
-                aria-current={isActiveHref(pathname, href) ? "page" : undefined}
-                {...(opensInNewTab && NEW_TAB_LINK_PROPS)}
-              >
-                {label}
-                {opensInNewTab && <VisuallyHidden>(새 탭에서 열림)</VisuallyHidden>}
-              </NavItem>
-            ))}
+            {NAV_LINKS.map(({ label, href, isStaticPage }) => {
+              const Item = isStaticPage ? NavAnchor : NavItem;
+              return (
+                <Item
+                  key={href}
+                  href={href}
+                  aria-current={isActiveHref(pathname, href) ? "page" : undefined}
+                >
+                  {label}
+                </Item>
+              );
+            })}
           </NavPill>
         </DesktopGroup>
         <MobileBar>
@@ -499,18 +502,19 @@ export const Navigation = () => {
           {recruitButtonLabels.navigation}
         </CtaButton>
         <MobileDrawer id="mobile-nav-drawer" open={open}>
-          {MOBILE_NAV_LINKS.map(({ label, href, opensInNewTab }) => (
-            <MobileItem
-              key={href}
-              href={href}
-              aria-current={isActiveHref(pathname, href) ? "page" : undefined}
-              onClick={() => setOpen(false)}
-              {...(opensInNewTab && NEW_TAB_LINK_PROPS)}
-            >
-              {label}
-              {opensInNewTab && <VisuallyHidden>(새 탭에서 열림)</VisuallyHidden>}
-            </MobileItem>
-          ))}
+          {MOBILE_NAV_LINKS.map(({ label, href, isStaticPage }) => {
+            const Item = isStaticPage ? MobileAnchor : MobileItem;
+            return (
+              <Item
+                key={href}
+                href={href}
+                aria-current={isActiveHref(pathname, href) ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </Item>
+            );
+          })}
           <MobileCta
             href={recruitActionHref}
             aria-disabled={isRecruitClosed || undefined}
